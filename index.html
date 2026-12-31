@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Wrap Up — Our Year Together</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Anton&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:ital@1&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=36" />
+</head>
+<body>
+  <!-- Full-Viewport Winter Hill Landscape Backdrop -->
+  <div class="winter-bg" aria-hidden="true">
+    <svg class="winter-hills-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#140818" />
+          <stop offset="52%" stop-color="#331434" />
+          <stop offset="100%" stop-color="#6b1d3d" />
+        </linearGradient>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7c5594" />
+          <stop offset="100%" stop-color="#451c3c" />
+        </linearGradient>
+        <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b48cd6" />
+          <stop offset="100%" stop-color="#5e2140" />
+        </linearGradient>
+        <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f2e6fa" />
+          <stop offset="45%" stop-color="#caa8e6" />
+          <stop offset="100%" stop-color="#782746" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyGrad)" />
+      <!-- Soft Moon & Mist -->
+      <circle cx="1180" cy="150" r="46" fill="#f7ecff" opacity="0.92" />
+      <circle cx="1180" cy="150" r="88" fill="#d8b4f8" opacity="0.16" />
+      <!-- Stars -->
+      <g fill="#ffffff" opacity="0.72">
+        <circle cx="160" cy="110" r="1.8" /><circle cx="310" cy="70" r="1.4" />
+        <circle cx="480" cy="145" r="2" /><circle cx="660" cy="85" r="1.5" />
+        <circle cx="840" cy="120" r="1.8" /><circle cx="980" cy="68" r="1.3" />
+        <circle cx="1310" cy="210" r="1.6" /><circle cx="220" cy="230" r="1.3" />
+      </g>
+      <!-- Distant Snowy Hills -->
+      <path d="M0 540 Q260 410 540 500 T1120 460 T1440 520 L1440 900 L0 900 Z" fill="url(#hillFar)" opacity="0.85" />
+      <!-- Mid Snowy Hills -->
+      <path d="M0 610 Q340 490 690 590 T1440 560 L1440 900 L0 900 Z" fill="url(#hillMid)" opacity="0.92" />
+      <!-- Pine Tree Silhouettes -->
+      <g fill="#1d354d" opacity="0.82">
+        <polygon points="120,625 142,545 164,625" />
+        <polygon points="155,632 174,565 193,632" />
+        <polygon points="940,595 964,505 988,595" />
+        <polygon points="980,602 1000,530 1020,602" />
+        <polygon points="1240,612 1266,522 1292,612" />
+      </g>
+      <!-- Foreground Snow-Capped Hill -->
+      <path d="M0 700 Q360 620 760 710 T1440 670 L1440 900 L0 900 Z" fill="url(#hillNear)" />
+    </svg>
+  </div>
+
+  <!-- ====================================================================
+       PAGE 1: HAPPY NEW YEAR LANDING PAGE
+       ==================================================================== -->
+  <section class="cover-page" id="coverPage" aria-label="Happy New Year Cover">
+    <p class="countdown" id="countdown"></p>
+    <div class="cover-center">
+      <div class="cover-hero-stack">
+        <!-- Pink <3 Doodle (Mid-Left) -->
+        <svg class="cover-heart-doodle" viewBox="0 0 80 60" aria-hidden="true">
+          <text x="8" y="44" font-family="'Patrick Hand', cursive" font-size="42" font-weight="700" fill="#ea6c8e" transform="rotate(-14 40 30)">&lt;3</text>
+        </svg>
+
+        <!-- Pink 3-line Spark Doodle (Mid-Right) -->
+        <svg class="cover-spark-doodle" viewBox="0 0 70 70" aria-hidden="true">
+          <path d="M12 24 L42 12 M16 38 L52 34 M14 52 L40 58" stroke="#ea6c8e" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Huge Lavender/Purple Stacked Heading -->
+        <h1 class="cover-title" aria-label="Happy New Year 2027">
+          <span>HAPPY</span>
+          <span>NEW YEAR</span>
+          <span class="year">2027</span>
+        </h1>
+
+        <!-- Tilted B&W Couple Polaroid Overlapping the Center -->
+        <div class="polaroid cover-polaroid">
+          <div class="photo-frame">
+            <img id="img-cover-1" src="photos/cover-1.jpg" alt="Happy New Year couple polaroid" />
+          </div>
+        </div>
+      </div>
+
+      <!-- White Pill Search-Bar Button -->
+      <div class="cover-cta-wrap">
+        <button type="button" class="surprise-pill-btn" id="openSurpriseBtn">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#333" stroke-width="2"/>
+            <path d="M15.5 15.5 L20.5 20.5" stroke="#333" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="surprise-pill-text">Click to see your surprise</span>
+        </button>
+      </div>
+    </div>
+    <div class="cover-gallery">
+      <div class="polaroid"><div class="photo-frame"><img id="img-cover-2" src="photos/cover-2.jpg" alt="Cover memory 2" /></div></div>
+      <div class="polaroid"><div class="photo-frame"><img id="img-cover-3" src="photos/cover-3.jpg" alt="Cover memory 3" /></div></div>
+      <div class="polaroid"><div class="photo-frame"><img id="img-cover-4" src="photos/cover-4.jpg" alt="Cover memory 4" /></div></div>
+      <div class="polaroid"><div class="photo-frame"><img id="img-cover-5" src="photos/cover-5.jpg" alt="Cover memory 5" /></div></div>
+      <div class="polaroid"><div class="photo-frame"><img id="img-cover-6" src="photos/cover-6.jpg" alt="Cover memory 6" /></div></div>
+      <div class="polaroid"><div class="photo-frame"><img id="img-cover-7" src="photos/cover-7.jpg" alt="Cover memory 7" /></div></div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       PAGE 2: PLAY THE SONG + 2026 WRAP UP SCRAPBOOK (Hidden until CTA click)
+       ==================================================================== -->
+  <div class="scrapbook-shell is-hidden" id="surprisePage">
+    <button type="button" class="back-cover-btn" id="backToCoverBtn" title="Back to Happy New Year cover">
+      ← Cover
+    </button>
+    <!-- Pastel Scalloped Scrapbook Borders -->
+    <div class="side-border side-border--left" aria-hidden="true"></div>
+    <div class="side-border side-border--right" aria-hidden="true"></div>
+
+    <main class="page-container">
+      <!-- ================================================================
+           HERO SECTION: Two Frosted Polaroids + Apple Music Player
+           ================================================================ -->
+      <section class="hero hero--spotlight" aria-label="Intro and Song">
+        <div class="hero-card-slot hero-card-slot--left">
+          <div class="polaroid hero-spotlight-polaroid hero-spotlight-polaroid--left">
+            <div class="photo-frame">
+              <img id="img-hero-1" alt="Memory polaroid 1" />
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-center-player">
+          <h1 class="play-song-heading">
+            <span>Play the song</span>
+          </h1>
+
+          <div class="vinyl-player-card apple-music-card" id="vinylPlayerCard">
+            <div class="am-top">
+              <div class="am-art-wrap">
+                <img class="am-art" id="amAlbumArt" alt="Album artwork" />
+              </div>
+              <div class="am-meta">
+                <p class="am-title" id="songName">Just the Two of Us</p>
+                <p class="am-artist" id="songArtist">Bill Withers and Grover Washington, Jr.</p>
+              </div>
+              <div class="vp-eq am-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="am-progress-wrap">
+              <input type="range" class="am-seek" id="vpSeek" min="0" max="100" value="0" aria-label="Seek audio" />
+              <div class="am-times">
+                <span class="vp-time" id="vpCurrentTime">0:00</span>
+                <span class="vp-time" id="vpDuration">0:00</span>
+              </div>
+            </div>
+
+            <div class="am-controls">
+              <button type="button" class="am-btn" id="vpRestartBtn" title="Restart song" aria-label="Restart song">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+              </button>
+              <button type="button" class="am-play-btn" id="spinToggleBtn" aria-label="Play or pause music">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button type="button" class="am-btn" id="vpMuteBtn" title="Mute / Unmute" aria-label="Mute or unmute">
+                <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+              </button>
+            </div>
+
+            <div class="am-footer">
+              <label class="am-choose-btn">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                Choose song
+                <input type="file" id="songFile" accept="audio/*" hidden />
+              </label>
+            </div>
+
+            <audio id="song" preload="auto">
+              <source src="song.mp3?v=35" type="audio/mpeg" />
+              <source src="demo-tune.wav" type="audio/wav" />
+            </audio>
+          </div>
+        </div>
+
+        <div class="hero-card-slot hero-card-slot--right">
+          <div class="polaroid hero-spotlight-polaroid hero-spotlight-polaroid--right">
+            <div class="photo-frame">
+              <img id="img-hero-2" alt="Memory polaroid 2" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           2026 WRAP UP HEADING
+           ================================================================ -->
+      <section class="wrap-title-section" aria-label="2026 Wrap Up">
+        <h2 class="wrap-title">2026 WRAP UP</h2>
+      </section>
+
+      <!-- ================================================================
+           MONTHLY SCRAPBOOK TIMELINE (JANUARY - DECEMBER)
+           ================================================================ -->
+      <section class="timeline" id="timeline" aria-label="Monthly Memories"></section>
+
+      <!-- ================================================================
+           CLOSING COLLAGE SECTION (Staggered Frosted Glass Gallery)
+           ================================================================ -->
+      <section class="finale" aria-label="Closing Collage">
+        <div class="finale-quote-banner">
+          <p class="finale-quote">
+            “Here's another year of admiring you, falling for your little quirks, and collecting moments that make my heart smile. I'd happily spend a lifetime discovering new reasons to adore you, only to realise that somehow, every little reason leads me back to you.”
+          </p>
+        </div>
+
+        <div class="finale-grid">
+          <div class="finale-tile"><img id="img-ring-1" loading="lazy" decoding="async" alt="Collage photo 1" /></div>
+          <div class="finale-tile"><img id="img-ring-2" loading="lazy" decoding="async" alt="Collage photo 2" /></div>
+          <div class="finale-tile"><img id="img-ring-3" loading="lazy" decoding="async" alt="Collage photo 3" /></div>
+          <div class="finale-tile"><img id="img-ring-4" loading="lazy" decoding="async" alt="Collage photo 4" /></div>
+          <div class="finale-tile"><img id="img-ring-5" loading="lazy" decoding="async" alt="Collage photo 5" /></div>
+          <div class="finale-tile"><img id="img-ring-6" loading="lazy" decoding="async" alt="Collage photo 6" /></div>
+          <div class="finale-tile"><img id="img-ring-7" loading="lazy" decoding="async" alt="Collage photo 7" /></div>
+          <div class="finale-tile"><img id="img-ring-8" loading="lazy" decoding="async" alt="Collage photo 8" /></div>
+        </div>
+
+        <!-- New Year 2027 Wish Card -->
+        <div class="new-year-wish" aria-label="New Year Wish">
+          <h3 class="wish-heading">Happy New Year 2027</h3>
+          <p class="wish-copy">
+            Here's to 2027, to more stolen glances, silly giggles, little adventures and moments that make my heart flutter. I hope this year brings you endless happiness, countless reasons to smile and everything your heart quietly wishes for. And I hope I get to be around for a little more of that sunshine you bring into my world.<br><br>Here's to another year of admiring you, spoiling you with affection and falling for those little things that make you so wonderfully youuu.
+          </p>
+          <span class="wish-sign">Happy New Year, My billi 🥺💓</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <script src="script.js?v=32"></script>
+  <script src="extras.js?v=37"></script>
+</body>
+</html>

@@ -1,0 +1,1412 @@
+/* ==========================================================================
+   2026 WRAP UP — Romantic Scrapbook Website
+   Warm graph-grid paper, pastel scalloped borders, polaroids & stickers
+   ========================================================================== */
+
+:root {
+  --paper-bg: #120a14;
+  --grid-line: rgba(185, 153, 223, 0.12);
+  --ink: #f5ecfa;
+  --ink-soft: #decce8;
+  --wine: #a8294f;
+  --wine-deep: #6a1430;
+  --lavender: #c7a6f2;
+  --lavender-soft: #2b1a36;
+  --pink-border: #3a1932;
+  --pink-border-deep: #8b2643;
+  --lavender-accent: #b88ef0;
+  --blue-watercolor: #432452;
+  --blue-watercolor-soft: #6e2948;
+  --polaroid-bg: #231428;
+  --shadow-soft: 0 14px 32px rgba(0, 0, 0, 0.55);
+  --shadow-polaroid: 0 18px 38px rgba(0, 0, 0, 0.65), 0 0 18px rgba(168, 41, 79, 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #140818;
+  color: #f8effc;
+  font-family: "Patrick Hand", "Caveat", cursive, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+.winter-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.winter-hills-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cover-page,
+.scrapbook-shell {
+  position: relative;
+  z-index: 2;
+}
+
+/* Remove extra stickers/borders for pure Winter Hill Glass aesthetic */
+.side-border,
+.sticker,
+.hero-plushies,
+.finale-plushies,
+.finale-scroll-tl,
+.finale-scroll-br,
+.finale-lights,
+.cover-heart-doodle,
+.cover-spark-doodle,
+.cover-peeking-hamster,
+.play-berry-left,
+.play-heart-right,
+.washi-tape {
+  display: none !important;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* ==========================================================================
+   PAGE 1: HAPPY NEW YEAR COVER PAGE
+   ========================================================================== */
+.cover-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow: hidden;
+}
+
+.cover-lights {
+  position: absolute;
+  top: -8px;
+  right: 14px;
+  width: clamp(190px, 26vw, 290px);
+  pointer-events: none;
+  animation: coverFadeIn 0.8s ease both;
+}
+
+.cover-floral-br {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: clamp(110px, 16vw, 175px);
+  opacity: 0.82;
+  pointer-events: none;
+  animation: coverFadeIn 1.1s ease both;
+}
+
+.cover-hamster-bl {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  width: clamp(115px, 15vw, 165px);
+  pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.14));
+  animation: coverPopIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.cover-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  z-index: 3;
+}
+
+.cover-hero-stack {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cover-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(4.6rem, 13vw, 9.6rem);
+  line-height: 0.92;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #f7ecff 0%, #d4aef7 58%, #b84268 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-transform: uppercase;
+  text-align: center;
+  user-select: none;
+  filter: drop-shadow(0 8px 24px rgba(32, 6, 22, 0.6));
+  animation: coverFadeIn 0.7s ease both;
+}
+
+.cover-hero-stack .cover-polaroid {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: clamp(128px, 18vw, 176px);
+  height: clamp(150px, 21vw, 204px);
+  padding: 9px 9px 28px;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transform: translate(-50%, -50%) rotate(11deg);
+  z-index: 4;
+  animation: coverPolaroidIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.cover-polaroid img {
+  filter: grayscale(100%) contrast(1.06);
+}
+
+.cover-heart-doodle {
+  position: absolute;
+  left: -58px;
+  top: 42%;
+  width: 64px;
+  pointer-events: none;
+  animation: coverPopIn 0.8s ease 0.35s both;
+}
+
+.cover-spark-doodle {
+  position: absolute;
+  right: -62px;
+  top: 56%;
+  width: 60px;
+  pointer-events: none;
+  animation: coverPopIn 0.8s ease 0.35s both;
+}
+
+.cover-cta-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: coverFadeIn 0.9s ease 0.45s both;
+}
+
+.surprise-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.42);
+  border-radius: 999px;
+  padding: 10px 26px 10px 16px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(4, 12, 26, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.surprise-pill-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 16px 34px rgba(4, 12, 26, 0.6), 0 0 22px rgba(183, 217, 251, 0.45);
+}
+
+.search-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  filter: invert(1);
+}
+
+.surprise-pill-text {
+  font-family: "Patrick Hand", "Caveat", cursive;
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-style: italic;
+  color: #f5ecfa;
+}
+
+.cover-peeking-hamster {
+  position: absolute;
+  right: -36px;
+  top: -18px;
+  width: 52px;
+  pointer-events: none;
+  transform: rotate(10deg);
+}
+
+.back-cover-btn {
+  position: absolute;
+  top: 16px;
+  left: 48px;
+  z-index: 40;
+  background: rgba(35, 20, 40, 0.9);
+  border: 1.5px solid #8b2643;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: "Patrick Hand", sans-serif;
+  font-size: 0.92rem;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  opacity: 0.88;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.back-cover-btn:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+@keyframes coverFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes coverPolaroidIn {
+  from { opacity: 0; transform: translate(-50%, -50%) rotate(4deg) scale(0.88); }
+  to { opacity: 1; transform: translate(-50%, -50%) rotate(11deg) scale(1); }
+}
+
+@keyframes coverPopIn {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Pastel Scalloped / Floral Scrapbook Side Borders */
+.scrapbook-shell {
+  position: relative;
+  min-height: 100vh;
+  padding: 0 42px;
+}
+
+.side-border {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  z-index: 20;
+  pointer-events: none;
+  background-color: var(--pink-border);
+  background-image:
+    radial-gradient(circle at 50% 16px, rgba(255, 255, 255, 0.55) 4px, transparent 5px),
+    radial-gradient(circle at 50% 34px, var(--pink-border-deep) 6px, transparent 7px);
+  background-size: 34px 48px;
+  box-shadow: inset 0 0 10px rgba(180, 120, 140, 0.18);
+}
+
+.side-border--left {
+  left: 0;
+  border-right: 3px dashed rgba(255, 255, 255, 0.75);
+}
+
+.side-border--left::after,
+.side-border--right::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  background-size: 14px 28px;
+  background-repeat: repeat-y;
+}
+
+.side-border--left::after {
+  right: -12px;
+  background-image: radial-gradient(circle at 0 14px, var(--pink-border) 11px, transparent 12px);
+}
+
+.side-border--right {
+  right: 0;
+  border-left: 3px dashed rgba(255, 255, 255, 0.75);
+}
+
+.side-border--right::after {
+  left: -12px;
+  background-image: radial-gradient(circle at 14px 14px, var(--pink-border) 11px, transparent 12px);
+}
+
+/* Main Container */
+.page-container {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 44px 28px 80px;
+  position: relative;
+}
+
+.hero.hero--spotlight {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 1fr;
+  align-items: center;
+  gap: 28px;
+  min-height: 76vh;
+  padding: 36px 0 44px;
+  position: relative;
+}
+
+.hero-card-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-spotlight-polaroid {
+  width: clamp(185px, 21vw, 235px);
+  height: clamp(225px, 25vw, 278px);
+  padding: 12px 12px 34px;
+}
+
+.hero-spotlight-polaroid--left {
+  transform: rotate(-6deg);
+}
+
+.hero-spotlight-polaroid--right {
+  transform: rotate(6deg);
+}
+
+.hero-center-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .hero.hero--spotlight {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    min-height: auto;
+  }
+  .hero-center-player {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+}
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 36px;
+  min-height: 78vh;
+  padding: 20px 0 40px;
+  position: relative;
+}
+
+.hero-left {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 410px;
+}
+
+/* Vinyl Record */
+.vinyl-wrap {
+  position: relative;
+  width: 310px;
+  height: 310px;
+  transform: translateX(-36px);
+  z-index: 1;
+}
+
+.vinyl-disc {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at center, #1c1c1c 0%, #1c1c1c 17%, #8b2643 17.5%, #b999df 31%, #141414 31.5%, #242424 38%, #121212 45%, #262626 53%, #121212 62%, #242424 72%, #111111 84%, #1e1e1e 100%);
+  box-shadow: 0 14px 32px rgba(48, 16, 30, 0.3);
+  position: relative;
+  animation: vinylSpin 14s linear infinite;
+  animation-play-state: paused;
+}
+
+.vinyl-disc.is-spinning {
+  animation-play-state: running;
+}
+
+.vinyl-disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 25deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.14) 22deg,
+    transparent 48deg,
+    transparent 180deg,
+    rgba(255, 255, 255, 0.11) 204deg,
+    transparent 230deg
+  );
+}
+
+.vinyl-disc::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  background: var(--paper-bg);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Hero Polaroids */
+.hero-polaroids {
+  position: absolute;
+  right: 12px;
+  top: 38px;
+  z-index: 3;
+}
+
+.polaroid {
+  background: rgba(58, 22, 46, 0.72);
+  padding: 10px 10px 28px;
+  box-shadow: 0 14px 28px rgba(4, 12, 26, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.polaroid:hover {
+  transform: scale(1.03) rotate(0deg) !important;
+  box-shadow: 0 20px 36px rgba(4, 12, 26, 0.58), 0 0 18px rgba(183, 217, 251, 0.28);
+  z-index: 10;
+}
+
+.polaroid img,
+.polaroid .photo-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-polaroid--top {
+  width: 162px;
+  height: 182px;
+  transform: rotate(7deg);
+  margin-left: 24px;
+}
+
+.hero-polaroid--bottom {
+  width: 166px;
+  height: 186px;
+  transform: rotate(-8deg);
+  margin-top: -28px;
+  margin-left: -18px;
+}
+
+.photo-frame {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #efe6dc;
+  position: relative;
+}
+
+/* Plushies & Hero Stickers */
+.sticker {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 5;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.14));
+}
+
+.hero-plushies {
+  position: absolute;
+  bottom: -6px;
+  left: -8px;
+  width: 132px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.hero-star-1 { top: 24px; left: 10px; width: 38px; transform: rotate(-14deg); }
+.hero-star-2 { bottom: 68px; left: 8px; width: 30px; transform: rotate(18deg); }
+.hero-berry-1 { bottom: 106px; left: 78px; width: 34px; transform: rotate(-10deg); }
+
+/* Hero Right: Play the song + YouTube */
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+}
+
+.play-song-heading {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Pacifico", "Caveat", cursive;
+  font-size: clamp(2.1rem, 4vw, 2.95rem);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.15;
+  transform: rotate(-2deg);
+}
+
+.play-berry-left {
+  width: 44px;
+  transform: rotate(-18deg);
+}
+
+.play-heart-right {
+  width: 52px;
+  transform: rotate(8deg);
+}
+
+.youtube-card {
+  width: 100%;
+  max-width: 440px;
+  background: #141414;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(30, 20, 15, 0.24);
+  border: 5px solid #ffffff;
+  aspect-ratio: 16 / 9;
+  position: relative;
+}
+
+.youtube-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.song-toggle-btn {
+  background: #fff8f0;
+  border: 1.5px solid #d9c5b4;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: "Patrick Hand", sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.song-toggle-btn:hover {
+  transform: translateY(-1px);
+  background: #fff;
+}
+
+/* ==========================================================================
+   2026 WRAP UP TITLE
+   ========================================================================== */
+.wrap-title-section {
+  text-align: center;
+  margin: 46px 0 48px;
+  position: relative;
+}
+
+.wrap-title {
+  font-family: "Amatic SC", "Patrick Hand", cursive;
+  font-size: clamp(3.2rem, 6.5vw, 4.7rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0;
+  color: var(--ink);
+  display: inline-block;
+  position: relative;
+}
+
+.wrap-title::after {
+  content: "";
+  display: block;
+  width: 82%;
+  height: 3px;
+  margin: 4px auto 0;
+  background: repeating-linear-gradient(
+    to right,
+    var(--ink) 0,
+    var(--ink) 10px,
+    transparent 10px,
+    transparent 16px
+  );
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   MONTHLY SCRAPBOOK ZIG-ZAG TIMELINE
+   ========================================================================== */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.month-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 44px;
+  position: relative;
+}
+
+.month-row--reverse .month-photo-col {
+  order: 2;
+}
+
+.month-row--reverse .month-text-col {
+  order: 1;
+}
+
+.month-photo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.month-heading {
+  font-family: "Amatic SC", "Patrick Hand", cursive;
+  font-size: clamp(2.4rem, 4.2vw, 3.1rem);
+  font-weight: 700;
+  margin: 0 0 10px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  align-self: flex-start;
+  margin-left: 14%;
+}
+
+.month-row--reverse .month-heading {
+  align-self: flex-end;
+  margin-left: 0;
+  margin-right: 14%;
+}
+
+.month-polaroid {
+  width: 270px;
+  height: 295px;
+  padding: 12px 12px 34px;
+}
+
+.month-row:nth-child(odd) .month-polaroid {
+  transform: rotate(-2.8deg);
+}
+
+.month-row:nth-child(even) .month-polaroid {
+  transform: rotate(2.6deg);
+}
+
+/* Washi tape on month polaroids */
+.washi-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 86px;
+  height: 22px;
+  background: rgba(185, 153, 223, 0.72);
+  border-left: 2px dotted rgba(255, 255, 255, 0.85);
+  border-right: 2px dotted rgba(255, 255, 255, 0.85);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.month-row:nth-child(even) .washi-tape {
+  background: rgba(125, 29, 58, 0.55);
+  transform: translateX(-50%) rotate(4deg);
+}
+
+.month-text-col {
+  padding: 22px 26px;
+  position: relative;
+  background: rgba(44, 14, 34, 0.72);
+  border: 1px solid rgba(214, 178, 245, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 14px 28px rgba(18, 4, 14, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.month-copy {
+  font-family: "Patrick Hand", "Caveat", cursive;
+  font-size: clamp(1.28rem, 2.2vw, 1.52rem);
+  line-height: 1.58;
+  color: #f2f7ff;
+  margin: 0;
+}
+
+.month-sticker-a {
+  position: absolute;
+  top: -22px;
+  right: -2px;
+  width: 38px;
+}
+
+.month-sticker-b {
+  position: absolute;
+  bottom: -18px;
+  left: 12px;
+  width: 36px;
+}
+
+/* ==========================================================================
+   CLOSING COLLAGE & NEW YEAR WISH (Staggered Frosted Glass Gallery)
+   ========================================================================== */
+.finale {
+  margin-top: 84px;
+  padding: 40px 16px 72px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.finale-quote-banner {
+  max-width: 620px;
+  padding: 20px 30px;
+  border-radius: 22px;
+  background: rgba(52, 16, 38, 0.74);
+  border: 1px solid rgba(214, 178, 245, 0.35);
+  box-shadow: 0 14px 32px rgba(18, 4, 14, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  text-align: center;
+}
+
+.finale-quote {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.5;
+  color: #f8effc;
+  margin: 0;
+}
+
+.finale-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(120px, 195px));
+  gap: 20px;
+  justify-content: center;
+  width: 100%;
+  max-width: 860px;
+}
+
+.finale-tile {
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  padding: 8px;
+  background: rgba(58, 22, 46, 0.72);
+  border: 1px solid rgba(214, 178, 245, 0.35);
+  box-shadow: 0 14px 28px rgba(18, 4, 14, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+  contain: layout style;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.finale-tile:nth-child(odd) {
+  transform: rotate(-2.5deg);
+}
+
+.finale-tile:nth-child(even) {
+  transform: rotate(2.5deg) translateY(10px);
+}
+
+.finale-tile:hover {
+  transform: translateY(-6px) scale(1.04) rotate(0deg);
+  box-shadow: 0 26px 48px rgba(18, 4, 14, 0.72), 0 0 22px rgba(214, 178, 245, 0.35);
+  z-index: 6;
+}
+
+.finale-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.new-year-wish {
+  max-width: 680px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 28px 32px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(58, 18, 42, 0.8), rgba(44, 14, 48, 0.76));
+  border: 1.5px solid rgba(214, 178, 245, 0.42);
+  box-shadow: 0 18px 38px rgba(18, 4, 14, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  text-align: center;
+}
+
+.wish-heading {
+  margin: 0 0 12px;
+  font-family: "Pacifico", "Patrick Hand", cursive;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-weight: 400;
+  background: linear-gradient(90deg, #f7ecff, #d4aef7, #e46c92, #f7ecff);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wish-copy {
+  margin: 0 0 18px;
+  font-family: "Patrick Hand", "Caveat", cursive;
+  font-size: clamp(1.2rem, 2.2vw, 1.42rem);
+  line-height: 1.6;
+  color: #f4eaf9;
+}
+
+.wish-sign {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: rgba(214, 178, 245, 0.16);
+  border: 1px solid rgba(214, 178, 245, 0.35);
+  color: #f7ecff;
+  font-size: 1rem;
+  letter-spacing: 0.03em;
+}
+
+@media (max-width: 720px) {
+  .finale-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+/* ==========================================================================
+   DISCREET CUSTOMIZE BUTTON & MODAL (Hidden away so page stays "as it is")
+   ========================================================================== */
+.customize-fab {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  background: rgba(35, 20, 40, 0.92);
+  border: 1.5px solid #c7a6f2;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-family: "Patrick Hand", sans-serif;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  opacity: 0.88;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.customize-fab:hover {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 18, 15, 0.55);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-panel {
+  background: #231428;
+  color: var(--ink);
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 24px;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.72);
+  border: 2px solid #8b2643;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.modal-panel h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.modal-panel p {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.modal-field {
+  margin-bottom: 14px;
+}
+
+.modal-field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.modal-field input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d5c7bb;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #d5c7bb;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn--primary {
+  background: #d67691;
+  color: #fff;
+  border-color: #d67691;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 860px) {
+  .cover-gallery {
+    gap: 12px;
+    padding: 20px 12px 36px;
+  }
+
+  .cover-gallery .polaroid {
+    width: clamp(96px, 13vw, 128px);
+    padding: 6px 6px 20px;
+  }
+
+  .scrapbook-shell {
+    padding: 0 24px;
+  }
+
+  .side-border {
+    width: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    min-height: auto;
+  }
+
+  .hero-left {
+    min-height: 330px;
+  }
+
+  .vinyl-wrap {
+    width: 240px;
+    height: 240px;
+    transform: translateX(-28px);
+  }
+
+  .hero-polaroid--top {
+    width: 132px;
+    height: 150px;
+  }
+
+  .hero-polaroid--bottom {
+    width: 136px;
+    height: 154px;
+  }
+
+  .month-row {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .month-row--reverse .month-photo-col,
+  .month-row--reverse .month-text-col {
+    order: initial;
+  }
+
+  .month-heading,
+  .month-row--reverse .month-heading {
+    align-self: center;
+    margin: 0 0 10px;
+  }
+
+  .collage-ring {
+    width: 340px;
+    height: 340px;
+  }
+
+  .finale-center-circle {
+    width: 170px;
+    height: 170px;
+    padding: 16px;
+  }
+
+  .finale-quote {
+    font-size: 0.84rem;
+  }
+
+  .ring-photo {
+    width: 72px;
+    height: 72px;
+  }
+
+  .ring-photo--2 { top: 42px; right: 36px; }
+  .ring-photo--4 { bottom: 42px; right: 36px; }
+  .ring-photo--6 { bottom: 42px; left: 36px; }
+  .ring-photo--8 { top: 42px; left: 36px; }
+}
+
+/* Apple Music Frosted Glass Now Playing Player — Lavender & Wine Red */
+.apple-music-card{
+  width:100%;max-width:390px;margin:0 auto;
+  background:rgba(52,16,38,.56);
+  backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
+  border:1px solid rgba(214,178,245,.32);border-radius:24px;padding:18px 20px 14px;
+  box-shadow:0 24px 52px rgba(18,4,14,.58),inset 0 1px 0 rgba(242,216,255,.22);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+  transition:transform .25s ease,box-shadow .25s ease;
+  position:relative;
+}
+.am-top{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.am-art-wrap{
+  width:58px;height:58px;border-radius:12px;overflow:hidden;flex-shrink:0;
+  box-shadow:0 8px 20px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+}
+.apple-music-card.is-playing .am-art-wrap{transform:scale(1.06)}
+.am-art{width:100%;height:100%;object-fit:cover;display:block;transition:transform 2.4s ease}
+.apple-music-card.is-playing .am-art{animation:amPanIn 8s ease-in-out infinite alternate}
+@keyframes amPanIn{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-3%,-3%,0)}}
+.am-meta{flex:1;min-width:0;text-align:left}
+.am-title{
+  margin:0 0 2px;font-size:16.5px;font-weight:600;letter-spacing:-.01em;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.am-artist{
+  margin:0;font-size:13.5px;font-weight:400;color:rgba(255,255,255,.68);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.vp-eq{display:flex;align-items:flex-end;gap:3px;height:16px;padding-right:2px}
+.vp-eq span{
+  width:3px;height:4px;border-radius:3px;background:rgba(255,255,255,.78);
+  transition:height .2s ease;
+}
+.vinyl-player-card.is-playing .vp-eq span{animation:eqBounce .7s ease-in-out infinite alternate!important}
+.vinyl-player-card.is-playing .vp-eq span:nth-child(2){animation-delay:.18s!important}
+.vinyl-player-card.is-playing .vp-eq span:nth-child(3){animation-delay:.36s!important}
+.vinyl-player-card.is-playing .vp-eq span:nth-child(4){animation-delay:.12s!important}
+@keyframes eqBounce{from{height:4px}to{height:16px}}
+.am-progress-wrap{margin-bottom:10px}
+.am-seek{
+  -webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:999px;
+  background:rgba(255,255,255,.22);outline:none;cursor:pointer;margin:0 0 6px;display:block;
+}
+.am-seek::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:12px;height:12px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);cursor:pointer;transition:transform .15s ease;
+}
+.am-seek:hover::-webkit-slider-thumb{transform:scale(1.25)}
+.am-times{display:flex;justify-content:space-between}
+.vp-time{font-size:11.5px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.62);font-weight:500}
+.am-controls{display:flex;align-items:center;justify-content:center;gap:26px;margin-bottom:10px}
+.am-btn{
+  background:none;border:none;color:rgba(255,255,255,.85);cursor:pointer;
+  padding:6px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .15s ease,color .15s ease,background .15s ease;
+}
+.am-btn:hover{color:#fff;background:rgba(255,255,255,.12);transform:scale(1.08)}
+.am-play-btn{
+  width:50px;height:50px;border-radius:50%;border:none;
+  background:linear-gradient(135deg,#e9d2ff,#b84268);color:#fff;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(18,4,14,.45);transition:transform .15s ease,filter .15s ease;
+}
+.am-play-btn:hover{transform:scale(1.07);filter:brightness(1.08)}
+.am-footer{display:flex;justify-content:center}
+.am-choose-btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  font-size:12px;font-weight:500;color:#f3e6ff;
+  background:rgba(214,178,245,.14);border:1px solid rgba(214,178,245,.28);
+  border-radius:999px;padding:4px 12px;transition:background .15s ease,color .15s ease;
+}
+.am-choose-btn:hover{background:rgba(214,178,245,.26);color:#fff}
+.vinyl-disc.is-spinning{animation-play-state:running!important}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.countdown{position:absolute;top:14px;left:14px;margin:0;background:rgba(52,16,38,.56);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(214,178,245,.34);border-radius:99px;padding:8px 16px;font:19px 'Patrick Hand',cursive;color:#f8effc;box-shadow:0 8px 20px rgba(18,4,14,.45);z-index:5}
+.customize-fab,.back-cover-btn{background:rgba(52,16,38,.56);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(214,178,245,.34);color:#f8effc}
+.finale-center-circle{background:rgba(58,18,42,.56);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(214,178,245,.38)}
+.cover-hero-stack,.hero-left,.month-photo-col,.collage-ring{perspective:1100px;transform-style:preserve-3d}
+.vinyl-wrap,.ring-photo,.finale-center-circle{box-shadow:0 20px 42px rgba(18,4,14,.6)}
+.cover-title .year{display:block;background:linear-gradient(90deg,#f7ecff,#d4aef7,#b84268,#f7ecff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;text-shadow:none;animation:shine 4s linear infinite}
+.cover-title{animation:bob 4s ease-in-out infinite}
+.surprise-pill-btn{border-color:#7d1d3a;animation:glow 2s ease-in-out infinite}
+.polaroid,.ring-photo{cursor:default}
+.polaroid img,.ring-photo img{transition:transform .35s}
+.polaroid:hover img,.ring-photo:hover img{transform:scale(1.07)}
+.photo-frame,.ring-photo{overflow:hidden}
+.month-row{opacity:0;transform:translate3d(0,28px,0);contain:layout style;transition:opacity .55s ease,transform .55s ease}
+.month-row.seen{opacity:1;transform:translate3d(0,0,0)}
+@keyframes bob{50%{translate:0 -8px}}
+@keyframes glow{50%{box-shadow:0 0 0 10px rgba(155,112,210,.28)}}
+@media (prefers-reduced-motion:reduce){.cover-title,.surprise-pill-btn{animation:none}.month-row{opacity:1;translate:none}}
+
+/* Cover gallery, 2027 and extra animation */
+.cover-page{height:auto;min-height:100vh;flex-direction:column;overflow-x:hidden;padding-top:64px}
+.cover-center{width:100%;max-width:960px;margin:0 auto}
+.cover-hero-stack{width:fit-content;margin:0 auto}
+.cover-title .year{display:block;background:linear-gradient(90deg,#7d1d3a,#b999df,#d69f4c,#7d1d3a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;text-shadow:none;animation:shine 4s linear infinite}
+.cover-gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;padding:30px 14px 60px;max-width:1000px;margin:auto;position:relative;z-index:3}
+.cover-gallery .polaroid{position:relative;width:clamp(96px,26vw,140px);inset:auto;animation:swing 3s ease-in-out infinite alternate;transform-origin:50% 0}
+.cover-gallery img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.cover-gallery .polaroid:nth-child(even){animation-delay:-1.5s}
+.balloon{position:fixed;bottom:-60px;pointer-events:none;z-index:40;font-size:34px;animation:rise 9s linear forwards}
+.sticker,.hero-plushies,.finale-plushies,.cover-hamster-bl{animation:wiggle 3s ease-in-out infinite}
+.wrap-title{animation:beat 2.5s ease-in-out infinite}
+@keyframes shine{to{background-position:300% 0}}
+@keyframes swing{from{rotate:-5deg}to{rotate:5deg}}
+@keyframes rise{to{translate:40px -115vh}}
+@keyframes wiggle{50%{rotate:7deg;scale:1.06}}
+@keyframes beat{50%{scale:1.05}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ==========================================================================
+   RESPONSIVE ALIGNMENT FIXES (Tablet, Chrome Desktop Mode ~980px, & Mobile)
+   ========================================================================== */
+@media (max-width: 1040px) {
+  .cover-gallery {
+    gap: 12px;
+    padding: 20px 12px 36px;
+  }
+
+  .cover-gallery .polaroid {
+    width: clamp(96px, 13vw, 128px);
+    padding: 6px 6px 20px;
+  }
+
+  .scrapbook-shell {
+    padding: 0 14px;
+  }
+
+  .page-container {
+    padding: 56px 14px 64px;
+  }
+
+  .back-cover-btn {
+    top: 14px;
+    left: 16px;
+  }
+
+  .hero.hero--spotlight {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-height: auto;
+    padding: 20px 0 32px;
+  }
+
+  .hero-center-player {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
+  }
+
+  .hero-spotlight-polaroid {
+    width: min(100%, 215px);
+    height: auto;
+    aspect-ratio: 215 / 258;
+  }
+}
+
+@media (max-width: 640px) {
+  .cover-page {
+    padding: 72px 14px 36px;
+  }
+
+  .countdown {
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 16px;
+    padding: 6px 14px;
+    max-width: calc(100vw - 24px);
+    text-align: center;
+  }
+
+  .cover-center {
+    gap: 20px;
+  }
+
+  .cover-title {
+    font-size: clamp(3.3rem, 15vw, 4.6rem);
+  }
+
+  .cover-hero-stack .cover-polaroid {
+    width: clamp(104px, 30vw, 136px);
+    height: clamp(124px, 35vw, 160px);
+    padding: 7px 7px 22px;
+  }
+
+  .surprise-pill-btn {
+    padding: 10px 20px 10px 14px;
+    max-width: calc(100vw - 28px);
+  }
+
+  .cover-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 108px));
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 8px 36px;
+  }
+
+  .cover-gallery .polaroid {
+    width: 100%;
+    padding: 6px 6px 18px;
+  }
+
+  .cover-gallery {
+    gap: 12px;
+    padding: 20px 12px 36px;
+  }
+
+  .cover-gallery .polaroid {
+    width: clamp(96px, 13vw, 128px);
+    padding: 6px 6px 20px;
+  }
+
+  .scrapbook-shell {
+    padding: 0 8px;
+  }
+
+  .page-container {
+    padding: 54px 10px 52px;
+  }
+
+  .back-cover-btn {
+    top: 12px;
+    left: 12px;
+  }
+
+  .hero.hero--spotlight {
+    gap: 12px;
+    padding: 12px 0 28px;
+  }
+
+  .hero-spotlight-polaroid {
+    width: 100%;
+    max-width: 170px;
+    height: auto;
+    aspect-ratio: 170 / 205;
+    padding: 8px 8px 24px;
+  }
+
+  .hero-spotlight-polaroid--left {
+    transform: rotate(-3deg);
+  }
+
+  .hero-spotlight-polaroid--right {
+    transform: rotate(3deg);
+  }
+
+  .apple-music-card {
+    max-width: 100%;
+    padding: 16px 14px 12px;
+    border-radius: 20px;
+  }
+
+  .am-controls {
+    gap: 18px;
+  }
+
+  .timeline {
+    gap: 40px;
+  }
+
+  .month-row {
+    gap: 16px;
+  }
+
+  .month-polaroid {
+    width: min(260px, 76vw);
+    height: auto;
+    aspect-ratio: 270 / 295;
+    padding: 10px 10px 28px;
+  }
+
+  .month-text-col {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+
+  .finale {
+    margin-top: 52px;
+    padding: 24px 4px 48px;
+    gap: 24px;
+  }
+
+  .finale-quote-banner {
+    padding: 16px 18px;
+  }
+
+  .finale-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .finale-tile {
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .finale-tile:nth-child(even) {
+    transform: rotate(2deg) translateY(6px);
+  }
+
+  .new-year-wish {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+}
