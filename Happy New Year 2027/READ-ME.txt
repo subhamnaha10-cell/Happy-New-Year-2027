@@ -1,0 +1,7 @@
+How to open: unzip the folder, then double-click index.html.
+
+Music: your song is included.
+  1. click "Choose your song" on the page, or
+  2. copy your MP3 into this folder and name it song.mp3
+song.mp3 is your track, cut to start at 0:59.
+Photos: click any picture to replace it.
